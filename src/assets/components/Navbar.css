@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.amax-header {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    color: #fff;
+    background: #000;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.amax-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.amax-top {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.amax-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.logo-symbol {
+    display: inline-block;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.amax-right {
+    margin-left: auto;
+}
+
+.trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.tico-logo {
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: underline;
+}
+
+.iata-logo {
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.phone-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #fff;
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.phone-link:hover {
+    background: #fff;
+    color: #111;
+}
+
+.amax-nav {
+    min-height: 46px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.amax-nav ul {
+    min-height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #d6b98d;
+}
+
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .amax-container {
+        padding: 0 14px;
+    }
+
+    .amax-top {
+        min-height: 58px;
+    }
+
+    .trust-row {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .amax-nav {
+        display: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .amax-nav.active {
+        display: block;
+    }
+
+    .amax-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 0 12px;
+    }
+
+    .nav-link {
+        min-height: 46px;
+        padding: 0 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .amax-nav li:last-child .nav-link {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .amax-container {
+        padding: 0 10px;
+    }
+
+    .amax-logo {
+        font-size: 16px;
+    }
+}
