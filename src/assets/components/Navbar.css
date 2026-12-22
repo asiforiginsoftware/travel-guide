@@ -31,19 +31,15 @@
 .amax-logo {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    color: #fff;
     text-decoration: none;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    white-space: nowrap;
 }
 
-.logo-symbol {
-    display: inline-block;
-    font-size: 25px;
-    line-height: 1;
+.amax-logo img {
+    display: block;
+    width: 120px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
 }
 
 .amax-right {
@@ -180,7 +176,7 @@
         padding: 0 10px;
     }
 
-    .amax-logo {
-        font-size: 16px;
+    .amax-logo img {
+        width: 110px;
     }
 }

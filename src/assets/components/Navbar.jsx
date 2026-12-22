@@ -11,6 +11,7 @@ import {
     X,
 } from "lucide-react";
 
+import navbarLogo from "../../../logo.png";
 import "./Navbar.css";
 
 function Navbar() {
@@ -31,8 +32,7 @@ function Navbar() {
 
                 <div className="amax-top">
                     <a href="/" className="amax-logo">
-                        <span className="logo-symbol" aria-hidden="true">△</span>
-                        <span>TRAVEL GUIDE</span>
+                        <img src={navbarLogo} alt="Travel Guide" />
                     </a>
 
                     <div className="amax-right">
