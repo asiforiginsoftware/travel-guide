@@ -6,7 +6,7 @@ const Footer = () => {
             <div className="footer-container">
 
                 <div className="footer-brand">
-                    <h2>Qibla</h2>
+                    <h2>Travel Guide</h2>
                     <p>
                         Trusted Hajj &amp; Umrah services designed for comfort, clarity, and peace of mind.
                     </p>
