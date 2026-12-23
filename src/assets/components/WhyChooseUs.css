@@ -1,0 +1,268 @@
+.why-section {
+    width: 100%;
+    min-height: 1000px;
+    padding: 68px 24px 30px;
+    background: #fafafa;
+    overflow: hidden;
+}
+
+.why-container {
+    width: 100%;
+    max-width: 1276px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 630px 445px;
+    justify-content: space-between;
+    align-items: start;
+}
+
+/* LEFT SIDE */
+
+.why-content {
+    padding-top: 21px;
+}
+
+.why-label {
+    display: block;
+    color: #075b43;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.why-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 47px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -1.1px;
+    color: #171717;
+    margin: 0 0 25px;
+}
+
+.why-description {
+    max-width: 625px;
+    font-family: Arial, sans-serif;
+    color: #555b63;
+    font-size: 15px;
+    line-height: 1.48;
+    margin-bottom: 31px;
+}
+
+/* BENEFITS */
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 27px;
+    row-gap: 29px;
+}
+
+.benefit-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* GOLD AND GREEN ICON */
+
+.benefit-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 48px;
+    height: 55px;
+    background: #d6a64e;
+
+    clip-path: polygon(50% 0%,
+            63% 10%,
+            100% 25%,
+            100% 100%,
+            0% 100%,
+            0% 25%,
+            37% 10%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.benefit-icon::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #075c43;
+
+    clip-path: polygon(50% 0%,
+            63% 10%,
+            100% 25%,
+            100% 100%,
+            0% 100%,
+            0% 25%,
+            37% 10%);
+}
+
+.benefit-icon svg {
+    position: relative;
+    z-index: 1;
+    width: 25px;
+    height: 25px;
+    color: #f2d89c;
+}
+
+.benefit-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #075b43;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 6px 0 9px;
+}
+
+.benefit-info p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #555b63;
+    margin: 0;
+}
+
+/* RIGHT IMAGE */
+
+.why-image-wrapper {
+    width: 445px;
+    height: 610px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.why-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* DIVIDER */
+
+.ornament-divider {
+    max-width: 1276px;
+    width: 100%;
+    margin: 120px auto 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ornament-divider>span {
+    flex: 1;
+    height: 1px;
+    background: #d7ae65;
+}
+
+.ornament-kaaba {
+    width: 27px;
+    height: 27px;
+    color: #d7ae65;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ornament-kaaba svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1350px) {
+    .why-container {
+        max-width: 1100px;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 55px;
+    }
+
+    .why-content h2 {
+        font-size: 42px;
+    }
+
+    .why-image-wrapper {
+        width: 100%;
+        max-width: 445px;
+    }
+
+    .ornament-divider {
+        max-width: 1100px;
+    }
+}
+
+@media (max-width: 900px) {
+    .why-section {
+        min-height: auto;
+        padding: 65px 30px;
+    }
+
+    .why-container {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 30px;
+    }
+
+    .why-content h2 {
+        font-size: 35px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .why-image-wrapper {
+        height: 520px;
+    }
+
+    .ornament-divider {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 650px) {
+    .why-section {
+        padding: 55px 20px 30px;
+    }
+
+    .why-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .why-content h2 {
+        font-size: 37px;
+        letter-spacing: -0.7px;
+    }
+
+    .why-description {
+        font-size: 14px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .why-image-wrapper {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 445 / 610;
+        margin: 0 auto;
+    }
+
+    .ornament-divider {
+        margin-top: 60px;
+    }
+}

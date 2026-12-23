@@ -1,18 +1,18 @@
-import React  from "react";
+import "./App.css";
 import Navbar from "./assets/components/Navbar";
+import Hero from "./assets/components/Hero";
+import WhyChooseUs from "./assets/components/WhyChooseUs";
 import Footer from "./assets/components/Footer";
 
-function App() {
+export default function App() {
   return (
-    <>
+    <div className="travel-site">
       <Navbar />
-
       <main>
-        {/* Your homepage content goes here */}
+        <Hero />
+        <WhyChooseUs />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
-
-export default App;

@@ -1,182 +1,229 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.qibla-navbar {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    right: 0;
+    left: 0;
+    color: #141414;
+    background: rgba(248, 250, 252, 0.18);
+    backdrop-filter: blur(3px);
 }
 
-.amax-header {
-    width: 100%;
+.qibla-navbar::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: rgba(208, 173, 105, 0.4);
+    content: "";
+    pointer-events: none;
+}
+
+.nav-shell {
     position: relative;
-    z-index: 100;
-    color: #fff;
-    background: #000;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
-    font-family: Arial, Helvetica, sans-serif;
+    display: grid;
+    width: min(1010px, calc(100% - 48px));
+    min-height: 82px;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    margin-inline: auto;
 }
 
-.amax-container {
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 10px;
+.qibla-logo {
+    grid-column: 1;
+    justify-self: start;
+    color: #0b654c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.amax-top {
-    min-height: 44px;
+.qibla-nav-links {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    gap: clamp(18px, 2vw, 29px);
+    grid-column: 2;
+    justify-self: center;
 }
 
-.amax-logo {
+.qibla-nav-link {
     display: inline-flex;
+    min-height: 42px;
     align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    color: #171717;
+    background: transparent;
+    font: 500 14px "Segoe UI", Arial, sans-serif;
     text-decoration: none;
-}
-
-.amax-logo img {
-    display: block;
-    width: 120px;
-    height: 48px;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.amax-right {
-    margin-left: auto;
-}
-
-.trust-row {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-}
-
-.tico-logo {
-    font-size: 14px;
-    font-weight: 900;
-    text-decoration: underline;
-}
-
-.iata-logo {
-    font-size: 14px;
-    font-weight: bold;
     white-space: nowrap;
+    cursor: pointer;
+    transition: color 160ms ease;
 }
 
-.phone-link {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #fff;
-    text-decoration: none;
-    border: 1px solid #fff;
-    border-radius: 30px;
-    padding: 5px 14px;
-    font-size: 12px;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
+.qibla-nav-link:hover,
+.qibla-nav-link.active,
+.qibla-nav-link:focus-visible {
+    color: #087153;
 }
 
-.phone-link:hover {
+.qibla-pages {
+    position: relative;
+}
+
+.qibla-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -16px;
+    display: grid;
+    min-width: 180px;
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid rgba(20, 54, 43, 0.1);
+    border-radius: 10px;
     background: #fff;
-    color: #111;
+    box-shadow: 0 12px 30px rgba(20, 38, 32, 0.14);
 }
 
-.amax-nav {
-    min-height: 46px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.amax-nav ul {
-    min-height: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    list-style: none;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #f5f5f5;
+.qibla-dropdown a {
+    padding: 9px 10px;
+    border-radius: 6px;
+    color: #263b32;
+    font-size: 13px;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: color 0.2s ease;
 }
 
-.nav-link:hover,
-.nav-link:focus-visible {
-    color: #d6b98d;
+.qibla-dropdown a:hover,
+.qibla-dropdown a:focus-visible {
+    color: #075139;
+    background: #f0f5f2;
 }
 
-.mobile-menu-btn {
-    display: none;
+.qibla-contact-button {
+    display: inline-flex;
+    min-height: 46px;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: transparent;
+    padding: 0 22px;
+    border-radius: 999px;
     color: #fff;
-    border: 0;
-    cursor: pointer;
+    background: #086346;
+    font-size: 14px;
+    font-weight: 600;
+    grid-column: 3;
+    justify-self: end;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
-@media (max-width: 768px) {
-    .amax-container {
-        padding: 0 14px;
+.qibla-contact-button:hover {
+    transform: translateY(-1px);
+    background: #064c36;
+}
+
+.qibla-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .nav-shell {
+        width: min(100% - 40px, 720px);
     }
 
-    .amax-top {
-        min-height: 58px;
+    .qibla-nav-links {
+        gap: 14px;
     }
 
-    .trust-row {
+    .qibla-nav-link,
+    .qibla-contact-button {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 760px) {
+    .nav-shell {
+        display: flex;
+        min-height: 74px;
+    }
+
+    .qibla-logo {
+        order: 1;
+    }
+
+    .qibla-contact-button {
+        order: 2;
+        min-height: 40px;
+        margin-left: auto;
+        padding-inline: 16px;
+        font-size: 12px;
+    }
+
+    .qibla-menu-toggle {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid rgba(8, 99, 70, 0.28);
+        border-radius: 50%;
+        color: #075139;
+        background: rgba(255, 255, 255, 0.58);
+        cursor: pointer;
+        order: 3;
+        margin-left: 10px;
+    }
+
+    .qibla-nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        z-index: 2;
         display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 18px 16px;
+        border: 1px solid rgba(8, 99, 70, 0.12);
+        border-radius: 0 0 12px 12px;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 14px 28px rgba(20, 38, 32, 0.12);
+        grid-column: auto;
     }
 
-    .mobile-menu-btn {
+    .qibla-nav-links.is-open {
         display: flex;
     }
 
-    .amax-nav {
-        display: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    .qibla-nav-link {
+        min-height: 44px;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(8, 99, 70, 0.08);
     }
 
-    .amax-nav.active {
-        display: block;
+    .qibla-pages {
+        display: contents;
     }
 
-    .amax-nav ul {
-        flex-direction: column;
-        align-items: stretch;
+    .qibla-dropdown {
+        position: static;
         gap: 0;
-        padding: 6px 0 12px;
+        margin: 0 0 6px;
+        border: 0;
+        background: #f5f8f6;
+        box-shadow: none;
     }
 
-    .nav-link {
-        min-height: 46px;
-        padding: 0 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .amax-nav li:last-child .nav-link {
-        border-bottom: 0;
+    .qibla-contact-button {
+        align-self: center;
     }
 }
 
-@media (max-width: 360px) {
-    .amax-container {
-        padding: 0 10px;
-    }
-
-    .amax-logo img {
-        width: 110px;
+@media (max-width: 560px) {
+    .nav-shell {
+        width: calc(100% - 36px);
     }
 }

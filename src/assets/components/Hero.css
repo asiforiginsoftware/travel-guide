@@ -1,0 +1,185 @@
+.qibla-hero {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    background-color: #edf3fa;
+    background-image:
+        linear-gradient(180deg, rgba(233, 242, 252, 0.73) 0%, rgba(245, 248, 251, 0.78) 54%, rgba(255, 255, 255, 0.97) 100%),
+        url("/kaaba-hero.jpg");
+    background-position: center, center 46%;
+    background-size: cover;
+}
+
+.qibla-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 980px);
+    padding: 205px 24px 100px;
+    text-align: center;
+    animation: qibla-hero-entrance 700ms ease both;
+}
+
+.qibla-arabic-badge {
+    display: inline-block;
+    padding: 9px 20px 11px;
+    border-radius: 999px;
+    color: #141414;
+    background: rgba(255, 255, 255, 0.78);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.qibla-hero-content h1 {
+    margin: 18px 0 16px;
+    color: #171717;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.7rem, 4vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+
+.qibla-hero-description {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #59616b;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.qibla-trust-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px 0 14px;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.qibla-avatar-group {
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+}
+
+.qibla-avatar-group img {
+    width: 42px;
+    height: 42px;
+    margin-left: -10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.qibla-hero-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 22px;
+    border-radius: 999px;
+    color: #fff;
+    background: #086346;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.qibla-hero-button:hover {
+    transform: translateY(-2px);
+    background: #064c36;
+}
+
+.qibla-photo-credit {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    z-index: 1;
+    color: rgba(45, 54, 60, 0.56);
+    font-size: 9px;
+    text-decoration: none;
+}
+
+.qibla-photo-credit:hover {
+    color: #173c31;
+    text-decoration: underline;
+}
+
+@keyframes qibla-hero-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 820px) {
+    .qibla-hero-content {
+        padding-top: 170px;
+    }
+
+    .qibla-hero-content h1 {
+        font-size: clamp(2.6rem, 6.5vw, 3.4rem);
+    }
+}
+
+@media (max-width: 560px) {
+    .qibla-hero {
+        min-height: 100svh;
+        background-position: center, 53% center;
+    }
+
+    .qibla-hero-content {
+        padding: 158px 20px 100px;
+    }
+
+    .qibla-arabic-badge {
+        font-size: 18px;
+    }
+
+    .qibla-hero-content h1 {
+        margin-top: 20px;
+        font-size: clamp(2.25rem, 10.5vw, 3rem);
+        letter-spacing: -0.04em;
+    }
+
+    .qibla-hero-description {
+        font-size: 14px;
+    }
+
+    .qibla-desktop-break {
+        display: none;
+    }
+
+    .qibla-trust-section {
+        gap: 9px;
+        font-size: 12px;
+    }
+
+    .qibla-avatar-group img {
+        width: 37px;
+        height: 37px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qibla-hero-content {
+        animation: none;
+    }
+
+    .qibla-hero-button {
+        transition: none;
+    }
+}
