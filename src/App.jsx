@@ -4,6 +4,7 @@ import Navbar from "./assets/components/Navbar";
 import Hero from "./assets/components/Hero";
 import Services, { ServiceDetail, ServicesPage } from "./assets/components/Services";
 import WhyChooseUs from "./assets/components/WhyChooseUs";
+import UmrahPackages from "./assets/components/UmrahPackages";
 import Process from "./assets/components/Process";
 import FAQ from "./assets/components/FAQ";
 import Footer from "./assets/components/Footer";
@@ -58,6 +59,7 @@ export default function App() {
             <Hero />
             <Services />
             <WhyChooseUs />
+            <UmrahPackages />
             <Process />
             <FAQ />
           </>

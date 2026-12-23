@@ -44,7 +44,7 @@ export default function Navbar({ isServicePage = false }) {
               </div>
             )}
           </div>
-          <a className="qibla-nav-link" href="#services/umrah" onClick={closeMenu}>Packages</a>
+          <a className="qibla-nav-link" href="#umrah-packages" onClick={closeMenu}>Umrah Packages</a>
           <a className="qibla-nav-link" href="#services" onClick={closeMenu}>Services</a>
           <a className="qibla-nav-link" href="#about" onClick={closeMenu}>Features</a>
         </nav>

@@ -1,27 +1,30 @@
 
-import React from "react";
 import "./Process.css";
 
 const steps = [
     {
+        id: "consultation",
         title: <>Book a Consultation</>,
         description:
             "Discuss your goals, travel plans, and preferred departure dates with our advisors.",
         icon: "calendar",
     },
     {
+        id: "package",
         title: <>Confirm Your<br />Package</>,
         description:
             "Choose the right Umrah or Hajj package based on comfort level, hotel preference, and travel duration.",
         icon: "consultation",
     },
     {
+        id: "documents",
         title: <>Complete Your<br />Documents</>,
         description:
             "We help you complete all requirements including visas, passports, and health documents.",
         icon: "documents",
     },
     {
+        id: "journey",
         title: <>Begin Your Journey</>,
         description:
             "Travel with your group and enjoy full support, guidance, and comfortable arrangements from start to finish.",
@@ -31,7 +34,7 @@ const steps = [
 
 const Icon = ({ type }) => {
     return (
-        <svg viewBox="0 0 100 100" className="process-icon">
+        <svg viewBox="0 0 100 100" className="process-icon" aria-hidden="true">
 
             {type === "calendar" && (
                 <>
@@ -97,7 +100,7 @@ const Medallion = ({ type }) => {
 
     return (
         <div className="process-medallion">
-            <svg viewBox="0 0 240 240" className="medallion-svg">
+            <svg viewBox="0 0 240 240" className="medallion-svg" aria-hidden="true">
                 <path d={shape} className="medallion-background" />
             </svg>
             <div className="medallion-icon">
@@ -130,8 +133,8 @@ const Process = () => {
             </div>
 
             <div className="process-grid">
-                {steps.map((step, index) => (
-                    <div className="process-card" key={index}>
+                {steps.map((step) => (
+                    <div className="process-card" key={step.id}>
 
                         <Medallion type={step.icon} />
 

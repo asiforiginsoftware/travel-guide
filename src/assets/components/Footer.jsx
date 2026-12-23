@@ -22,7 +22,7 @@ const Footer = () => {
 
                 <div className="footer-column">
                     <h3>Packages</h3>
-                    <a href="#services/umrah">Umrah Packages</a>
+                    <a href="#umrah-packages">Umrah Packages</a>
                     <a href="#services/hajj">Hajj Programs</a>
                     <a href="#services">Group Departures</a>
                     <a href="#services">Private Family Trips</a>

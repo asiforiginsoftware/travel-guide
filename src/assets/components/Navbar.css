@@ -1,23 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&display=swap");
 .qibla-navbar {
-    position: absolute;
-    z-index: 5;
-    top: 0;
-    right: 0;
-    left: 0;
-    color: #141414;
-    background: rgba(248, 250, 252, 0.18);
-    backdrop-filter: blur(3px);
-}
-
-.qibla-navbar::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 1px;
-    background: rgba(208, 173, 105, 0.4);
-    content: "";
-    pointer-events: none;
+    position: fixed;
+    z-index: 100;
+    top: 14px;
+    right: 16px;
+    left: 16px;
+    max-width: 1100px;
+    margin-inline: auto;
+    border: 1px solid rgba(233, 196, 106, 0.35);
+    border-radius: 999px;
+    color: #fffaf0;
+    background: #073f26;
+    box-shadow: 0 8px 28px rgba(4, 30, 22, 0.18);
+    backdrop-filter: blur(12px);
 }
 
 .qibla-navbar-service {
@@ -38,21 +33,22 @@
 .nav-shell {
     position: relative;
     display: grid;
-    width: min(1010px, calc(100% - 48px));
-    min-height: 82px;
+    min-height: 62px;
     align-items: center;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    margin-inline: auto;
+    padding: 0 8px 0 28px;
 }
 
 .qibla-logo {
     grid-column: 1;
     justify-self: start;
-    color: #0b654c;
-    font-family: Georgia, "Times New Roman", serif;
+    color: #e9c46a;
+    font-family: "Marcellus", Georgia, serif;
     font-size: 26px;
-    font-weight: 700;
+    font-weight: 400;
+    letter-spacing: 0.03em;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .qibla-nav-links {
@@ -70,7 +66,7 @@
     gap: 5px;
     padding: 0;
     border: 0;
-    color: #171717;
+    color: #fffaf0;
     background: transparent;
     font: 500 14px "Segoe UI", Arial, sans-serif;
     text-decoration: none;
@@ -82,7 +78,7 @@
 .qibla-nav-link:hover,
 .qibla-nav-link.active,
 .qibla-nav-link:focus-visible {
-    color: #087153;
+    color: #e9c46a;
 }
 
 .qibla-pages {
@@ -91,21 +87,21 @@
 
 .qibla-dropdown {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 16px);
     left: -16px;
     display: grid;
     min-width: 180px;
     gap: 3px;
     padding: 8px;
     border: 1px solid rgba(20, 54, 43, 0.1);
-    border-radius: 10px;
+    border-radius: 14px;
     background: #fff;
     box-shadow: 0 12px 30px rgba(20, 38, 32, 0.14);
 }
 
 .qibla-dropdown a {
     padding: 9px 10px;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #263b32;
     font-size: 13px;
     text-decoration: none;
@@ -124,8 +120,8 @@
     justify-content: center;
     padding: 0 22px;
     border-radius: 999px;
-    color: #fff;
-    background: #086346;
+    color: #073f26;
+    background: #e9c46a;
     font-size: 14px;
     font-weight: 600;
     grid-column: 3;
@@ -137,7 +133,7 @@
 
 .qibla-contact-button:hover {
     transform: translateY(-1px);
-    background: #064c36;
+    background: #f2d488;
 }
 
 .qibla-menu-toggle {
@@ -146,7 +142,7 @@
 
 @media (max-width: 900px) {
     .nav-shell {
-        width: min(100% - 40px, 720px);
+        padding-left: 20px;
     }
 
     .qibla-nav-links {
@@ -160,20 +156,28 @@
 }
 
 @media (max-width: 760px) {
+    .qibla-navbar {
+        top: 10px;
+        right: 12px;
+        left: 12px;
+    }
+
     .nav-shell {
         display: flex;
-        min-height: 74px;
+        min-height: 58px;
     }
 
     .qibla-logo {
         order: 1;
+        font-size: 21px;
     }
 
     .qibla-contact-button {
         order: 2;
+        align-self: center;
         min-height: 40px;
         margin-left: auto;
-        padding-inline: 16px;
+        padding-inline: 14px;
         font-size: 12px;
     }
 
@@ -181,30 +185,33 @@
         display: grid;
         width: 42px;
         height: 42px;
+        flex-shrink: 0;
         place-items: center;
-        border: 1px solid rgba(8, 99, 70, 0.28);
+        border: 1px solid rgba(233, 196, 106, 0.4);
         border-radius: 50%;
-        color: #075139;
-        background: rgba(255, 255, 255, 0.58);
+        color: #e9c46a;
+        background: transparent;
         cursor: pointer;
         order: 3;
-        margin-left: 10px;
+        margin-left: 8px;
     }
 
     .qibla-nav-links {
         position: absolute;
-        top: calc(100% + 1px);
+        top: calc(100% + 8px);
         right: 0;
         left: 0;
         z-index: 2;
         display: none;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
         align-items: stretch;
         flex-direction: column;
         gap: 0;
         padding: 10px 18px 16px;
-        border: 1px solid rgba(8, 99, 70, 0.12);
-        border-radius: 0 0 12px 12px;
-        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid rgba(233, 196, 106, 0.25);
+        border-radius: 20px;
+        background: #073f26;
         box-shadow: 0 14px 28px rgba(20, 38, 32, 0.12);
         grid-column: auto;
     }
@@ -215,8 +222,9 @@
 
     .qibla-nav-link {
         min-height: 44px;
+        flex-shrink: 0;
         justify-content: space-between;
-        border-bottom: 1px solid rgba(8, 99, 70, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .qibla-pages {
@@ -225,20 +233,11 @@
 
     .qibla-dropdown {
         position: static;
+        flex-shrink: 0;
         gap: 0;
         margin: 0 0 6px;
         border: 0;
         background: #f5f8f6;
         box-shadow: none;
-    }
-
-    .qibla-contact-button {
-        align-self: center;
-    }
-}
-
-@media (max-width: 560px) {
-    .nav-shell {
-        width: calc(100% - 36px);
     }
 }

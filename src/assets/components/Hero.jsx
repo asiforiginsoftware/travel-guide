@@ -20,17 +20,19 @@ export default function Hero() {
             <br className="qibla-desktop-break" /> accommodations, and fully
             transparent arrangements.
           </p>
-          <div className="qibla-trust-section">
-            <div className="qibla-avatar-group" aria-hidden="true">
-              <img src="https://i.pravatar.cc/100?img=12" alt="" />
-              <img src="https://i.pravatar.cc/100?img=13" alt="" />
-              <img src="https://i.pravatar.cc/100?img=14" alt="" />
+          <div className="qibla-hero-actions">
+            <div className="qibla-trust-section">
+              <div className="qibla-avatar-group" aria-hidden="true">
+                <img src="https://i.pravatar.cc/100?img=12" alt="" />
+                <img src="https://i.pravatar.cc/100?img=13" alt="" />
+                <img src="https://i.pravatar.cc/100?img=14" alt="" />
+              </div>
+              <span>Trusted by 12k+ Pilgrims</span>
             </div>
-            <span>Trusted by 12k+ Pilgrims</span>
+            <a className="qibla-hero-button" href="#umrah-packages">
+              View Packages <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-          <a className="qibla-hero-button" href="#services">
-            View Packages <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
         </div>
         <a
           className="qibla-photo-credit"

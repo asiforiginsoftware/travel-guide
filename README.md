@@ -1,16 +1,43 @@
-# React + Vite
+# Travel Guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The repository contains two apps that currently run independently:
 
-Currently, two official plugins are available:
+- The React + Vite website is in the repository root.
+- The Laravel application is in `packages-app/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## React website
 
-## React Compiler
+From the repository root:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Run checks with `npm run lint` and create a production build with `npm run build`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Laravel application
+
+From `packages-app/`:
+
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Configure `.env` for your local PostgreSQL server (`DB_CONNECTION=pgsql`,
+host, port, database, username, and password). Create the `travel_guide`
+database, then run:
+
+```powershell
+php -d extension=php_pdo_pgsql.dll artisan key:generate
+php -d extension=php_pdo_pgsql.dll artisan migrate --seed
+npm install
+npm run dev
+```
+
+In a second terminal, run
+`php -d extension=php_pdo_pgsql.dll artisan serve --host=127.0.0.1 --port=8000`.
+Keep the Laravel and Vite development servers running while working on the
+Laravel app. The package API reads from PostgreSQL; `migrate --seed` inserts
+the sample package records once.

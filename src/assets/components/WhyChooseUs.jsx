@@ -1,5 +1,4 @@
 
-import React from "react";
 import "./WhyChooseUs.css";
 
 const benefits = [
@@ -17,7 +16,7 @@ const benefits = [
     },
     {
         icon: "guide",
-        title: "Experts Tour Guidance",
+        title: "Expert Tour Guidance",
         description:
             "Experienced mutawif and tour leaders guide your journey with spiritual briefings.",
     },
@@ -67,6 +66,7 @@ function BenefitIcon({ type }) {
                 strokeWidth="1.3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
             >
                 {paths[type]}
             </svg>
@@ -123,7 +123,7 @@ const WhyChooseUs = () => {
             <div className="ornament-divider">
                 <span />
                 <div className="ornament-kaaba">
-                    <svg viewBox="0 0 30 25" fill="currentColor">
+                    <svg viewBox="0 0 30 25" fill="currentColor" aria-hidden="true">
                         <path d="M3 8 15 3l12 5v12l-12 4L3 20z" />
                         <path d="m3 8 12 5 12-5M15 13v11" fill="none"
                             stroke="#fafafa" strokeWidth="1" />

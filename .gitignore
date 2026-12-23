@@ -1,24 +1,75 @@
-# Logs
-logs
+# Dependencies
+/node_modules/
+/packages-app/node_modules/
+/packages-app/vendor/
+
+# Build output
+/dist/
+/dist-ssr/
+/packages-app/public/build/
+/packages-app/public/fonts-manifest.dev.json
+/packages-app/public/hot
+/packages-app/public/storage
+
+# Logs and local files
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
 *.local
+Thumbs.db
+.DS_Store
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+.idea/
+
+# Laravel local configuration and generated files
+/packages-app/.env
+/packages-app/.env.*
+!/packages-app/.env.example
+/packages-app/.phpactor.json
+/packages-app/.phpunit.result.cache
+/packages-app/.phpunit.cache/
+/packages-app/.codex/
+/packages-app/.cursor/
+/packages-app/.idea/
+/packages-app/.nova/
+/packages-app/.vscode/
+/packages-app/.zed/
+/packages-app/auth.json
+/packages-app/Homestead.json
+/packages-app/Homestead.yaml
+/packages-app/_ide_helper.php
+/packages-app/Composer-Setup.exe
+/packages-app/database/*.sqlite*
+/packages-app/storage/*.key
+/packages-app/storage/pail/
+
+# Laravel runtime files
+/packages-app/bootstrap/cache/*
+/packages-app/storage/app/*
+/packages-app/storage/framework/compiled.php
+/packages-app/storage/framework/config.php
+/packages-app/storage/framework/down
+/packages-app/storage/framework/events.scanned.php
+/packages-app/storage/framework/lsp-*.php
+/packages-app/storage/framework/maintenance.php
+/packages-app/storage/framework/routes.php
+/packages-app/storage/framework/routes.scanned.php
+/packages-app/storage/framework/schedule-*
+/packages-app/storage/framework/services.json
+/packages-app/storage/framework/cache/*
+/packages-app/storage/framework/sessions/*
+/packages-app/storage/framework/testing/*
+/packages-app/storage/framework/views/*
+/packages-app/storage/logs/*
