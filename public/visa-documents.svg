@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="70" x2="1090" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EFE8"/>
+      <stop offset="1" stop-color="#D7E2D9"/>
+    </linearGradient>
+    <linearGradient id="passport" x1="390" y1="170" x2="780" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12654B"/>
+      <stop offset="1" stop-color="#073D2E"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="685" y1="189" x2="974" y2="633" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFEF8"/>
+      <stop offset="1" stop-color="#F0EAD8"/>
+    </linearGradient>
+    <filter id="shadow" x="226" y="106" width="768" height="645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="22"/>
+      <feGaussianBlur stdDeviation="24"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.071 0 0 0 0 0.196 0 0 0 0 0.145 0 0 0 0.22 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" rx="28" fill="url(#background)"/>
+  <circle cx="1020" cy="139" r="180" fill="#F5E9C9" fill-opacity=".72"/>
+  <circle cx="103" cy="722" r="220" fill="#C5D8C9" fill-opacity=".58"/>
+  <path d="M0 594C215 538 292 610 468 800H0V594Z" fill="#D1DFD2"/>
+  <g filter="url(#shadow)" transform="rotate(-7 611 418)">
+    <rect x="287" y="177" width="385" height="445" rx="28" fill="url(#passport)"/>
+    <rect x="302" y="192" width="355" height="415" rx="20" stroke="#D7B66D" stroke-opacity=".62" stroke-width="2"/>
+    <path d="M480 292 495 301 514 301 529 311 548 316 559 332 575 343 579 362 588 377 585 396 590 414 580 431 577 451 561 463 551 480 532 483 517 494 498 490 480 500 462 490 443 493 428 480 409 476 399 458 383 447 383 428 372 412 378 393 375 374 389 359 394 340 412 329 424 312 443 309 460 299 480 292Z" fill="#D6B66C" fill-opacity=".16" stroke="#E8D39E" stroke-width="2"/>
+    <path d="M480 335V460M435 397H525M448 353 512 441M512 353 448 441" stroke="#E8D39E" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <circle cx="480" cy="397" r="65" stroke="#E8D39E" stroke-width="2" opacity=".75"/>
+    <path d="M396 524H564" stroke="#E8D39E" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M414 548H546" stroke="#E8D39E" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M430 572H530" stroke="#E8D39E" stroke-opacity=".25" stroke-width="2"/>
+    <text x="480" y="254" fill="#F4E7C3" font-family="Georgia,serif" font-size="24" letter-spacing="5" text-anchor="middle">PASSPORT</text>
+
+    <rect x="643" y="205" width="286" height="400" rx="20" fill="url(#paper)"/>
+    <rect x="658" y="220" width="256" height="370" rx="13" stroke="#D8CDAE" stroke-width="2"/>
+    <path d="M687 264H878" stroke="#0A6045" stroke-width="3" stroke-linecap="round"/>
+    <path d="M687 282H835" stroke="#9AA99B" stroke-width="2" stroke-linecap="round"/>
+    <rect x="687" y="311" width="190" height="118" rx="12" fill="#E8EFE8"/>
+    <path d="M708 394 744 350 773 379 800 346 856 406H708Z" fill="#AFC9B5"/>
+    <circle cx="831" cy="338" r="10" fill="#D5B365"/>
+    <path d="M691 466H875M691 486H842M691 506H863" stroke="#B8C0B5" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="805" cy="544" r="28" stroke="#B98D43" stroke-width="3" stroke-dasharray="4 5"/>
+    <path d="M792 544 802 553 820 533" stroke="#0B6448" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M936 604c43-34 97-26 122 6 22 28 17 70-12 94-30 25-71 22-96-1" stroke="#B58A43" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+  <path d="m940 669 5 31 30-8" stroke="#B58A43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+</svg>

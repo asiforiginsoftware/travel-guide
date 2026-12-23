@@ -20,6 +20,21 @@
     pointer-events: none;
 }
 
+.qibla-navbar-service {
+    color: #fff;
+    background: rgba(4, 55, 40, 0.42);
+}
+
+.qibla-navbar-service .qibla-logo,
+.qibla-navbar-service .qibla-nav-link {
+    color: #fff;
+}
+
+.qibla-navbar-service .qibla-nav-link:hover,
+.qibla-navbar-service .qibla-nav-link.active {
+    color: #efd99f;
+}
+
 .nav-shell {
     position: relative;
     display: grid;

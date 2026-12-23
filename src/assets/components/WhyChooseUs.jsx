@@ -113,7 +113,7 @@ const WhyChooseUs = () => {
 
                 <div className="why-image-wrapper">
                     <img
-                        src="/pilgrims-prayer-crop.png"
+                        src="hajj-package.jpg"
                         alt="Pilgrims praying together in a mosque"
                     />
                 </div>

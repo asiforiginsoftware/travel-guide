@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import "./Navbar.css";
 
-export default function Navbar() {
+export default function Navbar({ isServicePage = false }) {
   const [pagesOpen, setPagesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -12,7 +12,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="qibla-navbar">
+    <header className={`qibla-navbar${isServicePage ? " qibla-navbar-service" : ""}`}>
       <div className="nav-shell">
         <a className="qibla-logo" href="#home" onClick={closeMenu} aria-label="Qibla home">
           Travel Guide
@@ -35,13 +35,16 @@ export default function Navbar() {
             </button>
             {pagesOpen && (
               <div className="qibla-dropdown">
-                <a href="#about" onClick={closeMenu}>About Qibla</a>
-                <a href="#services" onClick={closeMenu}>Our journeys</a>
-                <a href="#contact" onClick={closeMenu}>Get in touch</a>
+                <a href="#about" onClick={closeMenu}>About</a>
+                <a href="#services" onClick={closeMenu}>Single Package</a>
+                <a href="#contact" onClick={closeMenu}>Single Service</a>
+                <a href="#contact" onClick={closeMenu}>Contact</a>
+                <a href="#contact" onClick={closeMenu}>Blog</a>
+                <a href="#contact" onClick={closeMenu}>Post</a>
               </div>
             )}
           </div>
-          <a className="qibla-nav-link" href="#services" onClick={closeMenu}>Packages</a>
+          <a className="qibla-nav-link" href="#services/umrah" onClick={closeMenu}>Packages</a>
           <a className="qibla-nav-link" href="#services" onClick={closeMenu}>Services</a>
           <a className="qibla-nav-link" href="#about" onClick={closeMenu}>Features</a>
         </nav>
