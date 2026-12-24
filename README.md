@@ -7,6 +7,37 @@ The project is split into two independent applications:
 
 ## Frontend
 
+The frontend is a React single-page application. `frontend/index.html` is the
+only HTML entry document; page views are React components in `frontend/src/pages/`.
+Shared navigation and footer styles live in `styles/layout.css`, section styles
+live in `styles/sections.css`, and page-specific service styles live in
+`styles/pages/services.css`.
+
+The React source is organised by responsibility:
+
+```text
+frontend/src/
+├── main.jsx
+├── App.jsx
+├── data/
+│   └── services.js
+├── styles/
+│   ├── tokens.css
+│   ├── base.css
+│   ├── layout.css
+│   ├── sections.css
+│   └── pages/
+│       └── services.css
+├── components/
+│   ├── layout/
+│   ├── sections/
+│   └── ui/
+└── pages/
+    ├── HomePage.jsx
+    ├── ServicesPage.jsx
+    └── ServiceDetailPage.jsx
+```
+
 Before starting Vite, provision `backend/.env` and set
 `API_PROXY_TARGET=http://127.0.0.1:8000`; the Vite proxy reads its target from
 that file.
@@ -35,9 +66,10 @@ cd backend
 composer install
 ```
 
-Provision the private `backend/.env` for your local PostgreSQL server and add
-`API_PROXY_TARGET=http://127.0.0.1:8000` for the frontend proxy. Create the
-`travel_guide` database, then run:
+Use `backend/.env.example` as a template for your private `backend/.env`. Set
+the PostgreSQL database, username, and password in `.env` (not in the example
+file), and create the `travel_guide` database. The example also configures the
+frontend's `API_PROXY_TARGET`. Then run:
 
 ```powershell
 php -d extension=php_pdo_pgsql.dll artisan key:generate
@@ -57,3 +89,20 @@ configured `PACKAGE_IMAGE_FALLBACK` for missing files (by default, the existing
 For production, serve frontend assets and the Laravel API under the same origin
 and configure the web server to route `/api` requests to Laravel. The Vite
 proxy is only for local development.
+
+## Package admin
+
+From `backend/`:
+
+```powershell
+php -d extension=php_pdo_pgsql.dll artisan migrate
+php artisan storage:link
+php -d extension=php_pdo_pgsql.dll artisan admin:create you@your-domain.com
+```
+
+Sign in at `http://127.0.0.1:8000/admin`. Only published packages appear on the
+website. `upload_max_filesize` / `post_max_size` in `php.ini` must be at least
+5M / 6M. In production, route `/storage` to Laravel as well as `/api`.
+
+Tests need a separate PostgreSQL database named `travel_guide_test`, which they
+wipe.

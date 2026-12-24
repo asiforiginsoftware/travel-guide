@@ -23,6 +23,7 @@ class PackageApiTest extends TestCase
             'tags' => ['Private Transfer'],
             'description' => 'Package description.',
             'features' => ['Private transfer'],
+            'status' => 'published',
         ]);
 
         Package::query()->create([
@@ -34,6 +35,7 @@ class PackageApiTest extends TestCase
             'tags' => ['Standard'],
             'description' => 'Package description.',
             'features' => ['Guidance'],
+            'status' => 'published',
         ]);
 
         $this->getJson('/api/packages')

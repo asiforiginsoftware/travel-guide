@@ -37,6 +37,7 @@ Thumbs.db
 # Laravel local configuration and generated files
 /backend/.env
 /backend/.env.*
+!/backend/.env.example
 /backend/.phpactor.json
 /backend/.phpunit.result.cache
 /backend/.phpunit.cache/

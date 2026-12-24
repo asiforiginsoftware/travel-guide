@@ -1,6 +1,4 @@
 
-import "./Process.css";
-
 const steps = [
     {
         id: "consultation",

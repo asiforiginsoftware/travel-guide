@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
+
+:root {
+  /* Brand palette */
+  --green-950: #063e2e;
+  --green-900: #075139;
+  --green-800: #0a6548;
+  --green-700: #13785a;
+  --gold: #d7ad62;
+  --cream: #f7f5ed;
+  --ink: #173c31;
+
+  /* Package palette */
+  --emerald-deep: #042519;
+  --emerald-mid: #0a3c29;
+  --gold-primary: #c9a86a;
+  --gold-soft: rgba(201, 168, 106, 0.35);
+  --ivory: #f9f6f0;
+  --ink-muted: #555c57;
+
+  /* Shared colors */
+  --color-page-background: #f7f6ef;
+  --color-green: #075b43;
+  --color-green-hover: #064c36;
+  --color-gold-light: #e0c078;
+  --color-white: #fff;
+
+  /* Typography */
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-brand: "Marcellus", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-package-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Layout and spacing */
+  --content-width: 1120px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shared shapes and elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --shadow-navbar: 0 8px 28px rgba(4, 30, 22, 0.18);
+}

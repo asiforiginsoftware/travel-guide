@@ -1,6 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import "./Hero.css";
-
 export default function Hero() {
   return (
     <>

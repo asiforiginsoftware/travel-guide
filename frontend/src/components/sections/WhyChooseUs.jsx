@@ -1,6 +1,4 @@
 
-import "./WhyChooseUs.css";
-
 const benefits = [
     {
         icon: "license",

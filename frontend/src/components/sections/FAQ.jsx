@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-import "./FAQ.css";
-
+import { useState } from "react";
 const faqData = [
   {
     question: "What is included in the Umrah package?",

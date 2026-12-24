@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import "./Navbar.css";
-
 export default function Navbar({ isServicePage = false }) {
   const [pagesOpen, setPagesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

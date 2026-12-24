@@ -15,6 +15,10 @@ class PackageSeeder extends Seeder
                 'title' => 'Umrah VIP Package',
                 'dates' => '10 Feb 2026 - 18 Feb 2026',
                 'price' => '$2,400',
+                'departure_date' => '2026-02-10',
+                'return_date' => '2026-02-18',
+                'price_amount' => 2400,
+                'currency' => 'USD',
                 'image' => '/images/vip.jpg',
                 'tags' => ['Private Transfer', 'Haram View', 'Direct Flight'],
                 'description' => 'Tailored for pilgrims seeking maximum proximity and unhurried logistics.',
@@ -69,7 +73,7 @@ class PackageSeeder extends Seeder
         ];
 
         foreach ($packages as $package) {
-            Package::query()->firstOrCreate(['id' => $package['id']], $package);
+            Package::query()->firstOrCreate(['id' => $package['id']], [...$package, 'status' => 'published']);
         }
     }
 }

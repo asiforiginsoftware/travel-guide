@@ -1,71 +1,56 @@
 import { useEffect, useState } from "react";
-import "./App.css";
-import Navbar from "./assets/components/Navbar";
-import Hero from "./assets/components/Hero";
-import Services, { ServiceDetail, ServicesPage } from "./assets/components/Services";
-import WhyChooseUs from "./assets/components/WhyChooseUs";
-import UmrahPackages from "./assets/components/UmrahPackages";
-import Process from "./assets/components/Process";
-import FAQ from "./assets/components/FAQ";
-import Footer from "./assets/components/Footer";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import HomePage from "./pages/HomePage";
+import ServicesPage from "./pages/ServicesPage";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
 
 export default function App() {
-  const getRoute = () => {
-    const hash = window.location.hash.slice(1);
-    if (hash === "services" || hash.startsWith("services/")) return hash;
-    return "home";
-  };
-
-  const [route, setRoute] = useState(getRoute);
+  const [hash, setHash] = useState(() => window.location.hash.slice(1));
 
   useEffect(() => {
-    const updateRoute = () => {
-      const nextRoute = getRoute();
-      setRoute(nextRoute);
-      window.requestAnimationFrame(() => {
-        const hash = window.location.hash.slice(1);
-        if (nextRoute === "home" && hash && document.getElementById(hash)) {
-          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    };
+    const updateHash = () => setHash(window.location.hash.slice(1));
 
-    window.addEventListener("hashchange", updateRoute);
-    return () => window.removeEventListener("hashchange", updateRoute);
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
   }, []);
 
+  const isServicesPage = hash === "services";
+  const detailSlug = hash.startsWith("services/")
+    ? hash.split("/")[1]
+    : null;
+  const isServiceRoute = isServicesPage || Boolean(detailSlug);
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
 
-    if (route === "home") {
-      const hash = window.location.hash.slice(1);
-      if (hash && hash !== "home") {
-        window.requestAnimationFrame(() => {
-          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
-        });
-      }
+    if (isServiceRoute) {
+      window.scrollTo({ top: 0, behavior });
+      return;
     }
-  }, [route]);
 
-  const isServiceRoute = route === "services" || route.startsWith("services/");
-  const detailSlug = route.startsWith("services/") ? route.split("/")[1] : null;
+    if (!hash) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior, block: "start" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, isServiceRoute]);
 
   return (
     <div className="travel-site">
       <Navbar isServicePage={isServiceRoute} />
       <main>
-        {route === "home" && (
-          <>
-            <Hero />
-            <Services />
-            <WhyChooseUs />
-            <UmrahPackages />
-            <Process />
-            <FAQ />
-          </>
+        {isServicesPage ? (
+          <ServicesPage />
+        ) : detailSlug ? (
+          <ServiceDetailPage slug={detailSlug} />
+        ) : (
+          <HomePage />
         )}
-        {route === "services" && <ServicesPage />}
-        {detailSlug && <ServiceDetail slug={detailSlug} />}
       </main>
       <Footer />
     </div>
