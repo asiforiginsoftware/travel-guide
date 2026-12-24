@@ -1,15 +1,16 @@
 # Dependencies
-/node_modules/
-/packages-app/node_modules/
-/packages-app/vendor/
+/frontend/node_modules/
+/backend/node_modules/
+/backend/vendor/
 
 # Build output
-/dist/
-/dist-ssr/
-/packages-app/public/build/
-/packages-app/public/fonts-manifest.dev.json
-/packages-app/public/hot
-/packages-app/public/storage
+/frontend/dist/
+/frontend/dist-ssr/
+/.vite/
+/backend/public/build/
+/backend/public/fonts-manifest.dev.json
+/backend/public/hot
+/backend/public/storage
 
 # Logs and local files
 logs/
@@ -34,42 +35,41 @@ Thumbs.db
 .idea/
 
 # Laravel local configuration and generated files
-/packages-app/.env
-/packages-app/.env.*
-!/packages-app/.env.example
-/packages-app/.phpactor.json
-/packages-app/.phpunit.result.cache
-/packages-app/.phpunit.cache/
-/packages-app/.codex/
-/packages-app/.cursor/
-/packages-app/.idea/
-/packages-app/.nova/
-/packages-app/.vscode/
-/packages-app/.zed/
-/packages-app/auth.json
-/packages-app/Homestead.json
-/packages-app/Homestead.yaml
-/packages-app/_ide_helper.php
-/packages-app/Composer-Setup.exe
-/packages-app/database/*.sqlite*
-/packages-app/storage/*.key
-/packages-app/storage/pail/
+/backend/.env
+/backend/.env.*
+/backend/.phpactor.json
+/backend/.phpunit.result.cache
+/backend/.phpunit.cache/
+/backend/.codex/
+/backend/.cursor/
+/backend/.idea/
+/backend/.nova/
+/backend/.vscode/
+/backend/.zed/
+/backend/auth.json
+/backend/Homestead.json
+/backend/Homestead.yaml
+/backend/_ide_helper.php
+/backend/Composer-Setup.exe
+/backend/database/*.sqlite*
+/backend/storage/*.key
+/backend/storage/pail/
 
 # Laravel runtime files
-/packages-app/bootstrap/cache/*
-/packages-app/storage/app/*
-/packages-app/storage/framework/compiled.php
-/packages-app/storage/framework/config.php
-/packages-app/storage/framework/down
-/packages-app/storage/framework/events.scanned.php
-/packages-app/storage/framework/lsp-*.php
-/packages-app/storage/framework/maintenance.php
-/packages-app/storage/framework/routes.php
-/packages-app/storage/framework/routes.scanned.php
-/packages-app/storage/framework/schedule-*
-/packages-app/storage/framework/services.json
-/packages-app/storage/framework/cache/*
-/packages-app/storage/framework/sessions/*
-/packages-app/storage/framework/testing/*
-/packages-app/storage/framework/views/*
-/packages-app/storage/logs/*
+/backend/bootstrap/cache/*
+/backend/storage/app/*
+/backend/storage/framework/compiled.php
+/backend/storage/framework/config.php
+/backend/storage/framework/down
+/backend/storage/framework/events.scanned.php
+/backend/storage/framework/lsp-*.php
+/backend/storage/framework/maintenance.php
+/backend/storage/framework/routes.php
+/backend/storage/framework/routes.scanned.php
+/backend/storage/framework/schedule-*
+/backend/storage/framework/services.json
+/backend/storage/framework/cache/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/testing/*
+/backend/storage/framework/views/*
+/backend/storage/logs/*
